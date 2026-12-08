@@ -24,4 +24,8 @@ One line per request to the AI: date, the prompt, what it did. (The agent adds t
 2026-12-08 | "create a copy of this repo" | Created an isolated Git worktree copy at /info430/stay-finder on branch stay-finder-copy.
 
 2026-12-08 | "push everything from this repo to https://github.com/ecwpz/stay-finder" | Committed the repository changes and pushed them to GitHub.
+2026-12-08 | "can it be done without a SSH key" | Explained HTTPS alternatives for pushing to GitHub without SSH.
+2026-12-08 | "are you asking me to run those commands from here in the codespaces terminal?" | Clarified that push commands can be run in the Codespaces terminal after GitHub HTTPS authentication.
+2026-12-08 | "install gh?" | Installed GitHub CLI from Debian's package repository and verified it runs.
+2026-12-08 | "and you can't run that for me?" | Started GitHub CLI device sign-in and confirmed the user authenticated over HTTPS.
 
