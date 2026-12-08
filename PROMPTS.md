@@ -20,3 +20,8 @@ One line per request to the AI: date, the prompt, what it did. (The agent adds t
 
 2026-12-08 | "change \"remove from saved stays\" to \"unsave\". and change \"add to saved\" to \"save\". also make it smaller on the card" | Shortened the save/unsave button labels and made the buttons compact on listing cards.
 
+2026-12-08 | "get past chats" | Listed the available past chat sessions.
+2026-12-08 | "create a copy of this repo" | Created an isolated Git worktree copy at /info430/stay-finder on branch stay-finder-copy.
+
+2026-12-08 | "push everything from this repo to https://github.com/ecwpz/stay-finder" | Committed the repository changes and pushed them to GitHub.
+
