@@ -2,3 +2,21 @@
 
 One line per request to the AI: date, the prompt, what it did. (The agent adds these; fix them if they are wrong.)
 
+2026-12-08 | "Ask me for the class password and put it in .env, set TEAM to my team (ask me), and run npm run check to make sure you can reach the database. Then look at a few real documents in sample_airbnb.listingsAndReviews and build my first page: a search box for city or neighborhood, showing the matching listings as cards with photo, name, price per night and rating. Start the app and tell me how to open it." | Configured the local team environment, verified MongoDB, and built a city/neighborhood listing search page.
+
+2026-12-08 | "Add a feature to let the user filter listings to only see ones that are available for a user-entered date." | Added an estimated date filter using the dataset’s rolling availability totals and labeled the old snapshot limitations.
+
+2026-12-08 | "Remove the feature that was just implemented with the date search" | Removed the date picker, date filtering, and related availability messaging.
+
+2026-12-08 | "add another screen with a dashboard that shows average price for the location that the user enters" | Added a linked dashboard screen that calculates and displays average nightly listing price by city or neighborhood.
+
+2026-12-08 | "The average price dashboard should include a bar chart that lets the user hover over and see examples of places to stay from that price range" | Added a database-generated price-range bar chart with hover and keyboard-focus examples on the dashboard.
+
+2026-12-08 | "add a feature that allows a user to save listings to their \"saved stays\", which can be viewed all together in another spot on the website" | Added browser-local saved stays, save/remove buttons on listing cards, and a linked page to view the saved listings together.
+
+2026-12-08 | "Small fixes: change the \"save stay\" button to \"add to saved.\" In the saved stays tab, make it so the cards are the same size as in the search tab." | Changed the save button label and kept saved cards at the same grid width as search cards.
+
+2026-12-08 | "After searching for a location in the price dashboard and hovering over a bar in the graph, allow the user to click on that bar and see all of the listings that are in that price range for that location, as if they had searched for only those location. it can bring them back to the search page" | Made each chart bar link to all matching listings on the search page with the selected location and price range applied.
+
+2026-12-08 | "change \"remove from saved stays\" to \"unsave\". and change \"add to saved\" to \"save\". also make it smaller on the card" | Shortened the save/unsave button labels and made the buttons compact on listing cards.
+

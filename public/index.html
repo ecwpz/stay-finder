@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stay Finder</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/saved-stays.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" aria-current="page">Browse stays</a>
+        <a href="/dashboard.html">Price dashboard</a>
+        <a href="/saved.html">Saved stays <span data-saved-count></span></a>
+      </nav>
+
+      <header class="intro">
+        <p class="eyebrow">Your next stay starts here</p>
+        <h1>Find a place to stay</h1>
+        <p class="subtitle">Explore real Airbnb listings by city or neighborhood.</p>
+      </header>
+
+      <form class="search" id="search-form">
+        <label for="location">City or neighborhood</label>
+        <div class="search-row">
+          <input
+            id="location"
+            name="q"
+            type="search"
+            placeholder="Try Porto or Bushwick"
+            maxlength="80"
+            required
+          >
+          <button type="submit">Search stays</button>
+        </div>
+      </form>
+
+      <section class="results" aria-labelledby="results-heading">
+        <div class="results-heading">
+          <h2 id="results-heading">Places to stay</h2>
+          <p id="result-count" aria-live="polite"></p>
+        </div>
+        <p class="message" id="message">Search a city or neighborhood to see matching stays.</p>
+        <div class="cards" id="cards"></div>
+      </section>
+    </main>
+  </body>
+</html>

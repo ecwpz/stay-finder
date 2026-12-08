@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Average Price Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/saved-stays.js" defer></script>
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Browse stays</a>
+        <a href="/dashboard.html" aria-current="page">Price dashboard</a>
+        <a href="/saved.html">Saved stays <span data-saved-count></span></a>
+      </nav>
+
+      <header class="intro">
+        <p class="eyebrow">A quick look at the market</p>
+        <h1>Average nightly price</h1>
+        <p class="subtitle">See the average listed price for a city or neighborhood.</p>
+      </header>
+
+      <form class="search" id="dashboard-form">
+        <label for="location">City or neighborhood</label>
+        <div class="search-row">
+          <input
+            id="location"
+            name="q"
+            type="search"
+            placeholder="Try Porto or Bushwick"
+            maxlength="80"
+            required
+          >
+          <button type="submit">Show average</button>
+        </div>
+      </form>
+
+      <section class="results" aria-labelledby="average-heading">
+        <p class="message" id="message" aria-live="polite">
+          Enter a location to calculate its average nightly price.
+        </p>
+        <article class="dashboard-card" id="dashboard-card" hidden>
+          <h2 id="average-heading">Average price per night</h2>
+          <p class="average-price" id="average-price"></p>
+          <p class="dashboard-caption" id="dashboard-caption"></p>
+        </article>
+        <section class="price-chart-section" id="price-chart-section" aria-labelledby="price-chart-heading" hidden>
+          <div class="chart-heading">
+            <h2 id="price-chart-heading">Listings by nightly price range</h2>
+            <p>Hover for examples, or click a bar to see all matching listings.</p>
+          </div>
+          <div class="price-chart" id="price-chart"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
