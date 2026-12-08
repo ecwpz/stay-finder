@@ -94,11 +94,33 @@
     button.textContent = saved ? 'Unsave' : 'Save';
     button.setAttribute('aria-pressed', String(saved));
 
+    const reviewButton = document.createElement('button');
+    reviewButton.className = 'review-button';
+    reviewButton.type = 'button';
+    reviewButton.dataset.listingId = listing.id;
+    reviewButton.dataset.listingName = listing.name;
+    reviewButton.textContent = 'Add review';
+
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+    actions.append(button, reviewButton);
+
     details.append(price, rating);
-    body.append(location, name, details, button);
+    body.append(location, name, details, actions);
     card.append(body);
     return card;
   }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.review-button');
+    if (!button) return;
+
+    const params = new URLSearchParams({
+      listingId: button.dataset.listingId,
+      listingName: button.dataset.listingName
+    });
+    window.location.href = `/reviews.html?${params}`;
+  });
 
   window.savedStays = { load, save, remove, isSaved, updateCount, createCard };
 })();

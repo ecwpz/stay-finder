@@ -10,6 +10,7 @@ const mongoUri = process.env.MONGODB_URI;
 const databaseName = process.env.MONGODB_DB || 'sample_airbnb';
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.json({ limit: '16kb' }));
 
 function getLocationFilter(search) {
   const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -221,14 +222,99 @@ app.get('/api/average-price', async (req, res) => {
   }
 });
 
+app.get('/api/reviews', async (req, res) => {
+  const listingId = req.query.listingId;
+  if (
+    listingId !== undefined
+    && (typeof listingId !== 'string' || !/^\d{1,32}$/.test(listingId))
+  ) {
+    return res.status(400).json({ error: 'Enter a valid listing.' });
+  }
+
+  try {
+    const filter = listingId ? { listingId } : {};
+    const reviews = await req.app.locals.reviews
+      .find(filter, {
+        projection: { listingId: 1, listingName: 1, rating: 1, comment: 1, createdAt: 1 }
+      })
+      .sort({ createdAt: -1 })
+      .limit(100)
+      .toArray();
+
+    res.json(reviews.map(review => ({
+      id: review._id.toString(),
+      listingId: review.listingId,
+      listingName: review.listingName,
+      rating: review.rating,
+      comment: review.comment,
+      createdAt: review.createdAt.toISOString()
+    })));
+  } catch (error) {
+    console.error('Review lookup failed:', error.message);
+    res.status(500).json({ error: 'Could not load reviews. Please try again.' });
+  }
+});
+
+app.post('/api/reviews', async (req, res) => {
+  const { listingId, rating, comment } = req.body || {};
+  if (
+    typeof listingId !== 'string'
+    || !/^\d{1,32}$/.test(listingId)
+    || !Number.isInteger(rating)
+    || rating < 1
+    || rating > 5
+    || typeof comment !== 'string'
+    || !comment.trim()
+    || comment.trim().length > 1000
+  ) {
+    return res.status(400).json({ error: 'Enter a listing, a 1–5 star rating, and a review up to 1,000 characters.' });
+  }
+
+  try {
+    const listing = await req.app.locals.listings.findOne(
+      { _id: listingId },
+      { projection: { name: 1 } }
+    );
+    if (!listing) return res.status(404).json({ error: 'That listing could not be found.' });
+
+    const review = {
+      listingId,
+      listingName: listing.name || 'Unnamed listing',
+      rating,
+      comment: comment.trim(),
+      createdAt: new Date()
+    };
+    const result = await req.app.locals.reviews.insertOne(review);
+    res.status(201).json({
+      id: result.insertedId.toString(),
+      listingId: review.listingId,
+      listingName: review.listingName,
+      rating: review.rating,
+      comment: review.comment,
+      createdAt: review.createdAt.toISOString()
+    });
+  } catch (error) {
+    console.error('Review submission failed:', error.message);
+    res.status(500).json({ error: 'Could not save your review. Please try again.' });
+  }
+});
+
 async function start() {
   if (!mongoUri) {
     throw new Error('MONGODB_URI is not set. Add the class database connection to .env.');
   }
 
+  const team = process.env.TEAM?.trim();
+  if (!team || !/^[a-zA-Z0-9_-]+$/.test(team)) {
+    throw new Error('TEAM is missing or invalid. Set TEAM in .env before using reviews.');
+  }
+
   const client = new MongoClient(mongoUri);
   await client.connect();
   app.locals.listings = client.db(databaseName).collection('listingsAndReviews');
+  app.locals.reviews = client
+    .db(process.env.APP_DB || 'info430_apps')
+    .collection(`${team}_reviews`);
 
   app.listen(port, () => {
     const domain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN;

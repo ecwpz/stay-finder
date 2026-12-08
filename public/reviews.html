@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reviews | Stay Finder</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/saved-stays.js" defer></script>
+    <script src="/reviews.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Browse stays</a>
+        <a href="/dashboard.html">Price dashboard</a>
+        <a href="/saved.html">Saved stays</a>
+        <a href="/reviews.html" aria-current="page">Reviews</a>
+      </nav>
+
+      <header class="intro">
+        <p class="eyebrow">Notes from fellow travelers</p>
+        <h1>Reviews</h1>
+        <p class="subtitle">Read reviews shared by Stay Finder visitors.</p>
+      </header>
+
+      <section class="review-form" id="review-form-section" aria-labelledby="review-form-heading" hidden>
+        <h2 id="review-form-heading">Add a review</h2>
+        <p id="review-listing-name"></p>
+        <form id="review-form">
+          <input id="listing-id" name="listingId" type="hidden">
+          <label for="rating">Your rating</label>
+          <select id="rating" name="rating" required>
+            <option value="">Choose a rating</option>
+            <option value="5">5 — Excellent</option>
+            <option value="4">4 — Very good</option>
+            <option value="3">3 — Good</option>
+            <option value="2">2 — Fair</option>
+            <option value="1">1 — Poor</option>
+          </select>
+          <label for="comment">Your review</label>
+          <textarea id="comment" name="comment" rows="4" maxlength="1000" required></textarea>
+          <button type="submit">Post review</button>
+          <p class="message" id="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="results" aria-labelledby="reviews-heading">
+        <div class="results-heading">
+          <h2 id="reviews-heading">Recent reviews</h2>
+          <p id="review-count" aria-live="polite"></p>
+        </div>
+        <p class="message" id="reviews-message" aria-live="polite">Loading reviews…</p>
+        <div class="review-list" id="reviews"></div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -30,4 +30,5 @@ One line per request to the AI: date, the prompt, what it did. (The agent adds t
 2026-12-08 | "and you can't run that for me?" | Started GitHub CLI device sign-in and confirmed the user authenticated over HTTPS.
 2026-12-08 | "can i work within this repo and keep pushing to the other repo" | Confirmed this workspace's main branch pushes to ecwpz/stay-finder over HTTPS.
 2026-12-08 | "when i opened my codespace in that repo i could only see the readme file" | Verified GitHub main contains the app files and explained how to refresh or check the Codespace branch.
+2026-12-08 | "add a button on each card that says \"add review\" and a new tab to view reviews" | Added review buttons, a review form and Reviews page backed by a team-specific collection in APP_DB.
 
