@@ -6,12 +6,38 @@ const reviewsMessage = document.querySelector('#reviews-message');
 const reviewCount = document.querySelector('#review-count');
 const params = new URLSearchParams(window.location.search);
 const listingId = params.get('listingId');
+const listingName = params.get('listingName') || 'Selected stay';
+const storageKey = 'ship-it-by-noon.reviews';
 
 if (listingId) {
   formSection.hidden = false;
   document.querySelector('#listing-id').value = listingId;
-  document.querySelector('#review-listing-name').textContent =
-    `For: ${params.get('listingName') || 'Selected stay'}`;
+  document.querySelector('#review-listing-name').textContent = `For: ${listingName}`;
+}
+
+function isReview(value) {
+  return value
+    && typeof value.id === 'string'
+    && typeof value.listingId === 'string'
+    && typeof value.listingName === 'string'
+    && Number.isInteger(value.rating)
+    && value.rating >= 1
+    && value.rating <= 5
+    && typeof value.comment === 'string'
+    && value.comment.trim().length > 0
+    && typeof value.createdAt === 'string'
+    && Number.isFinite(Date.parse(value.createdAt));
+}
+
+function readReviews() {
+  const stored = localStorage.getItem(storageKey);
+  if (stored === null) return [];
+
+  const reviews = JSON.parse(stored);
+  if (!Array.isArray(reviews) || reviews.some(review => !isReview(review))) {
+    throw new Error('Saved reviews are not in a readable format.');
+  }
+  return reviews;
 }
 
 function createReviewCard(review) {
@@ -34,15 +60,15 @@ function createReviewCard(review) {
   return card;
 }
 
-async function loadReviews() {
-  const query = listingId ? `?listingId=${encodeURIComponent(listingId)}` : '';
+function loadReviews() {
   reviewsMessage.textContent = 'Loading reviews…';
   reviewsContainer.replaceChildren();
 
   try {
-    const response = await fetch(`/api/reviews${query}`);
-    const reviews = await response.json();
-    if (!response.ok) throw new Error(reviews.error || 'Could not load reviews.');
+    const allReviews = readReviews();
+    const reviews = listingId
+      ? allReviews.filter(review => review.listingId === listingId)
+      : allReviews;
 
     reviewCount.textContent = `${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}`;
     if (reviews.length === 0) {
@@ -59,33 +85,32 @@ async function loadReviews() {
   }
 }
 
-form.addEventListener('submit', async event => {
+form.addEventListener('submit', event => {
   event.preventDefault();
-  formMessage.textContent = 'Saving your review…';
-  const submitButton = form.querySelector('button[type="submit"]');
-  submitButton.disabled = true;
-
   try {
-    const response = await fetch('/api/reviews', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        listingId: form.elements.listingId.value,
-        rating: Number(form.elements.rating.value),
-        comment: form.elements.comment.value
-      })
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Could not save your review.');
+    const reviewListingId = form.elements.listingId.value;
+    const rating = Number(form.elements.rating.value);
+    const comment = form.elements.comment.value.trim();
+    if (!/^\d{1,32}$/.test(reviewListingId) || !Number.isInteger(rating) || rating < 1 || rating > 5 || !comment) {
+      throw new Error('Choose a valid rating and enter a review.');
+    }
+
+    const review = {
+      id: crypto.randomUUID(),
+      listingId: reviewListingId,
+      listingName,
+      rating,
+      comment,
+      createdAt: new Date().toISOString()
+    };
+    localStorage.setItem(storageKey, JSON.stringify([review, ...readReviews()]));
 
     form.reset();
     document.querySelector('#listing-id').value = listingId;
     formMessage.textContent = 'Your review was added.';
-    await loadReviews();
+    loadReviews();
   } catch (error) {
-    formMessage.textContent = error.message || 'Could not save your review. Please try again.';
-  } finally {
-    submitButton.disabled = false;
+    formMessage.textContent = `Could not save your review: ${error.message}`;
   }
 });
 
